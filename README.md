@@ -2,7 +2,22 @@
 
 An AI-powered CCTV surveillance system built using **Python**, **YOLOv8**, **OpenCV**, and **Streamlit**. The system automatically detects people in real time, captures evidence, records video with timestamps, sends instant alerts via WhatsApp and Email, and stores detection history in Excel.
 
----
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TD
+    A["User"] --> B["Streamlit Dashboard"]
+    B --> C["Python CCTV Engine"]
+    C --> D["OpenCV Camera"]
+    D --> E["YOLOv8 Person Detection"]
+    E --> F{"Person Detected?"}
+    F -->|Yes| G["Evidence Capture"]
+    G --> H["Image and Video Recording"]
+    H --> I["WhatsApp Alert - Twilio"]
+    H --> J["Email Alert - SMTP"]
+    H --> K["Excel Detection History"]
+    F -->|No| D
+```
 
 ## 🚀 Features
 
@@ -168,20 +183,5 @@ AI Developer | Computer Vision | Python | YOLOv8 | OpenCV | Streamlit
 
 Please give this repository a ⭐ on GitHub.
 
-## 🏗️ System Architecture
 
-```mermaid
-flowchart TD
-    A["User"] --> B["Streamlit Dashboard"]
-    B --> C["Python CCTV Engine"]
-    C --> D["OpenCV Camera"]
-    D --> E["YOLOv8 Person Detection"]
-    E --> F{"Person Detected?"}
-    F -->|Yes| G["Evidence Capture"]
-    G --> H["Image and Video Recording"]
-    H --> I["WhatsApp Alert - Twilio"]
-    H --> J["Email Alert - SMTP"]
-    H --> K["Excel Detection History"]
-    F -->|No| D
-```
 
